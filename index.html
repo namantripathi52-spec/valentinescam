@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>For Hrithika ❤️</title>
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;700;900&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+
+    <style>
+        :root {
+            --primary: #ff4d6d;
+            --secondary: #ff8fa3;
+            --bg-color: #fff0f3;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'Nunito', sans-serif;
+            background: linear-gradient(135deg, #fff0f3 0%, #ffe3e3 100%);
+            height: 100vh;
+            width: 100vw;
+            overflow: hidden;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: #590d22;
+        }
+
+        /* --- CONTAINER STYLE --- */
+        .glass-panel {
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(10px);
+            border: 2px solid white;
+            border-radius: 25px;
+            padding: 40px;
+            width: 90%;
+            max-width: 420px;
+            text-align: center;
+            box-shadow: 0 15px 35px rgba(255, 77, 109, 0.15);
+            position: relative;
+            transition: transform 0.3s ease;
+        }
+
+        .hidden { display: none !important; }
+        
+        .fade-in { animation: fadeIn 0.8s ease forwards; }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* --- PHASE 0: PASSWORD --- */
+        input {
+            padding: 15px;
+            border-radius: 12px;
+            border: 2px solid #ffccd5;
+            width: 100%;
+            margin-top: 15px;
+            font-size: 1.1rem;
+            text-align: center;
+            outline: none;
+            color: #590d22;
+            background: white;
+        }
+        
+        input:focus { border-color: var(--primary); }
+
+        .submit-btn {
+            background: var(--primary);
+            color: white;
+            padding: 12px 30px;
+            border-radius: 50px;
+            border: none;
+            margin-top: 20px;
+            cursor: pointer;
+            font-weight: bold;
+            font-size: 1rem;
+            box-shadow: 0 5px 15px rgba(255, 77, 109, 0.3);
+            transition: transform 0.2s;
+        }
+        
+        .submit-btn:active { transform: scale(0.95); }
+
+        .error-shake { animation: shake 0.4s; }
+        
+        @keyframes shake {
+            0% { transform: translateX(0); }
+            25% { transform: translateX(-10px); }
+            50% { transform: translateX(10px); }
+            75% { transform: translateX(-10px); }
+            100% { transform: translateX(0); }
+        }
+
+        /* --- PHASE 1 & 2: LOADING --- */
+        .heart-loader {
+            font-size: 4rem;
+            animation: beat 1s infinite;
+        }
+        
+        @keyframes beat {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+        }
+
+        .loading-text {
+            font-size: 1.1rem;
+            margin-top: 20px;
+            font-weight: 700;
+            color: var(--primary);
+            min-height: 30px;
+        }
+
+        .progress-bar {
+            width: 100%;
+            height: 6px;
+            background: #ffccd5;
+            border-radius: 10px;
+            margin-top: 15px;
+            overflow: hidden;
+        }
+        
+        .progress-fill {
+            height: 100%;
+            width: 0%;
+            background: var(--primary);
+            transition: width 0.5s;
+        }
+
+        /* --- PHASE 3: THE PROPOSAL --- */
+        h1 {
+            color: #ff4d6d;
+            margin-bottom: 15px;
+            line-height: 1.3;
+        }
+
+        .gif-container img {
+            width: 100%;
+            border-radius: 15px;
+            margin-bottom: 20px;
+            border: 3px solid white;
+        }
+
+        .btn-group {
+            position: relative;
+            height: 60px;
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .yes-btn {
+            background: var(--primary);
+            color: white;
+            border: none;
+            padding: 12px 35px;
+            border-radius: 50px;
+            font-weight: bold;
+            font-size: 1.1rem;
+            cursor: pointer;
+            box-shadow: 0 5px 15px rgba(255, 77, 109, 0.4);
+            z-index: 10;
+        }
+
+        .no-btn {
+            background: #fff;
+            color: #888;
+            border: 1px solid #ddd;
+            padding: 12px 35px;
+            border-radius: 50px;
+            font-weight: bold;
+            font-size: 1.1rem;
+            cursor: pointer;
+            position: absolute;
+        }
+
+        /* --- PHASE 4: SUCCESS --- */
+        .certificate {
+            background: white;
+            border: 4px double var(--primary);
+            padding: 20px;
+            border-radius: 15px;
+            margin-top: 15px;
+        }
+
+        .stamp {
+            color: var(--primary);
+            font-size: 3rem;
+            transform: rotate(-15deg);
+            display: inline-block;
+            margin-bottom: 10px;
+        }
+
+    </style>
+</head>
+<body>
+
+    <div id="screen-password" class="glass-panel fade-in">
+        <h2 style="color: #ff4d6d; margin-bottom: 10px;">Login Required 🔒</h2>
+        <p style="color: #666; margin-bottom: 10px;">Enter the special date to continue</p>
+        <input type="password" id="passwordInput" placeholder="DDMMYYYY">
+        <button class="submit-btn" onclick="checkPassword()">Unlock</button>
+        <p id="error-msg" style="color: red; font-size: 0.9rem; margin-top: 10px; opacity: 0;">Incorrect Password!</p>
+    </div>
+
+    <div id="screen-loading" class="glass-panel hidden">
+        <div class="heart-loader">❤️</div>
+        <div class="loading-text" id="loading-text">Authenticating...</div>
+        <div class="progress-bar">
+            <div class="progress-fill" id="progress"></div>
+        </div>
+    </div>
+
+    <div id="screen-question" class="glass-panel hidden">
+        <div class="gif-container">
+            <img src="https://media.tenor.com/I7kd7vMy3i4AAAAi/peach-goma-love-peach-cat.gif" alt="Cute GIF">
+        </div>
+        <h1>Hrithika, <br>Will you be my Valentine?</h1>
+        <p style="color: #666; font-weight: 600;">I wouldn't want to spend this day with anyone else.</p>
+        
+        <div class="btn-group">
+            <button class="yes-btn" onclick="acceptProposal()">Yes! 💖</button>
+            <button class="no-btn" id="noBtn" onmouseover="moveButton()" onclick="moveButton()">No</button>
+        </div>
+    </div>
+
+    <div id="screen-success" class="glass-panel hidden">
+        <div class="stamp">❤️</div>
+        <h1 style="font-size: 1.8rem;">She said YES!</h1>
+        <div class="certificate">
+            <h2 style="font-size: 1.2rem; color: #590d22; margin-bottom: 5px;">OFFICIAL VALENTINE</h2>
+            <p style="border-bottom: 1px solid #ddd; padding-bottom: 10px; margin-bottom: 10px;">
+                Holder: <strong>Hrithika</strong>
+            </p>
+            <p style="font-size: 0.9rem; color: #666;">
+                This certificate entitles the bearer to:
+                <br><br>
+                <strong>✨ Unlimited Love & Attention ✨</strong>
+                <br>
+                (And maybe some chocolates)
+            </p>
+        </div>
+        <p style="margin-top: 20px; font-size: 0.9rem; color: #888;">Valid forever. No returns.</p>
+    </div>
+
+    <script>
+        // --- PASSWORD LOGIC ---
+        function checkPassword() {
+            const input = document.getElementById('passwordInput').value;
+            const panel = document.getElementById('screen-password');
+            const errorMsg = document.getElementById('error-msg');
+
+            if (input === "14102010") {
+                // Success
+                panel.classList.add('hidden');
+                startLoadingSequence();
+            } else {
+                // Fail
+                panel.classList.add('error-shake');
+                errorMsg.style.opacity = "1";
+                setTimeout(() => panel.classList.remove('error-shake'), 500);
+            }
+        }
+
+        // --- LOADING LOGIC ---
+        function startLoadingSequence() {
+            const screen = document.getElementById('screen-loading');
+            screen.classList.remove('hidden');
+            screen.classList.add('fade-in');
+
+            const texts = [
+                "Accessing Heart Archives...", 
+                "Verifying Identity...", 
+                "Match Found: Hrithika ❤️", 
+                "Calculating Cuteness Levels...", 
+                "Result: Off the Charts! 📈", 
+                "Loading Surprise..."
+            ];
+
+            const textEl = document.getElementById('loading-text');
+            const bar = document.getElementById('progress');
+            let i = 0;
+
+            const interval = setInterval(() => {
+                textEl.innerText = texts[i];
+                let percent = ((i + 1) / texts.length) * 100;
+                bar.style.width = percent + "%";
+                i++;
+
+                if (i >= texts.length) {
+                    clearInterval(interval);
+                    setTimeout(() => {
+                        screen.classList.add('hidden');
+                        showQuestion();
+                    }, 1000);
+                }
+            }, 800);
+        }
+
+        // --- QUESTION LOGIC ---
+        function showQuestion() {
+            const screen = document.getElementById('screen-question');
+            screen.classList.remove('hidden');
+            screen.classList.add('fade-in');
+        }
+
+        // --- NO BUTTON DODGE ---
+        const noBtn = document.getElementById('noBtn');
+        const dodgeTexts = ["Naur 💀", "Don't be mean", "Oops missed!", "Try again 🎀", "Seriously?", "Hey!"];
+
+        function moveButton() {
+            const container = document.querySelector('.glass-panel');
+            // We calculate relative to the window to ensure it doesn't get stuck
+            const x = Math.random() * (window.innerWidth - 120);
+            const y = Math.random() * (window.innerHeight - 60);
+
+            noBtn.style.position = 'fixed'; // Break out of flow
+            noBtn.style.left = x + 'px';
+            noBtn.style.top = y + 'px';
+            
+            // Random text
+            const text = dodgeTexts[Math.floor(Math.random() * dodgeTexts.length)];
+            noBtn.innerText = text;
+        }
+
+        // --- SUCCESS LOGIC ---
+        function acceptProposal() {
+            const questionScreen = document.getElementById('screen-question');
+            const successScreen = document.getElementById('screen-success');
+
+            questionScreen.classList.add('hidden');
+            successScreen.classList.remove('hidden');
+            successScreen.classList.add('fade-in');
+
+            // Confetti
+            var duration = 3 * 1000;
+            var animationEnd = Date.now() + duration;
+            var defaults = { startVelocity: 30, spread: 360, ticks: 60, zIndex: 0 };
+
+            var interval = setInterval(function() {
+                var timeLeft = animationEnd - Date.now();
+
+                if (timeLeft <= 0) {
+                    return clearInterval(interval);
+                }
+
+                var particleCount = 50 * (timeLeft / duration);
+                confetti(Object.assign({}, defaults, { particleCount, origin: { x: Math.random(), y: Math.random() - 0.2 } }));
+            }, 250);
+        }
+    </script>
+</body>
+</html>
